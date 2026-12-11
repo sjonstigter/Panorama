@@ -85,6 +85,13 @@ def main():
             nrows=17
         )
 
+        # Strip leading and trailing whitespace from all string values
+        df = df.apply(
+            lambda col: col.map(
+                lambda value: value.strip() if isinstance(value, str) else value
+            )
+        )
+
         # Normalize empty/whitespace cells to NaN
         df = df.replace(r"^\s*$", pd.NA, regex=True)
 
